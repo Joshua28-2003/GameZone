@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameZone: games, PC parts and accessories</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="GameZone home">
+    <span class="brand-mark" aria-hidden="true">✦</span>
+    <span>GAME<span>ZONE</span></span>
+  </a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="active" href="#home" data-nav="home">Home</a>
+    <a href="#shop" data-nav="shop">Shop</a>
+    <a href="#profile" id="profile-link" data-nav="profile" hidden>Profile</a>
+  </nav>
+  <div class="header-actions">
+    <div id="auth-area"></div>
+    <button class="cart-button" id="cart-btn" type="button" aria-label="Open cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 2-1.6L21 7H7M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm7 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+      <span id="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section id="home-page" class="home-page">
+  <section class="hero" id="intro">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> Your next adventure starts here</p>
+      <h1>Level up your <em>setup.</em></h1>
+      <p class="hero-description">The latest games, powerful components, and must-have gear—all in one place.</p>
+      <a class="primary-cta" href="#shop">Explore the shop <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="glow glow-one"></div>
+      <div class="glow glow-two"></div>
+      <div class="controller">
+        <div class="controller-body">
+          <div class="dpad"><i></i><i></i><i></i><i></i></div>
+          <div class="sticks"><i></i><i></i></div>
+          <div class="buttons"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="floating-chip chip-one">4K READY</div>
+      <div class="floating-chip chip-two">NEXT GEN</div>
+    </div>
+  </section>
+
+  <section class="home-discovery">
+    <div class="home-discovery-copy">
+      <p class="section-kicker">YOUR NEXT LEVEL STARTS HERE</p>
+      <h2>Play more. Build better.</h2>
+      <p>Find your next favorite game, upgrade your rig, or finish your setup.</p>
+    </div>
+    <div class="home-category-links">
+      <a href="#shop" data-category-link="game"><span class="category-icon game-icon">▶</span><span><b>Find a game</b><small>Explore PC & console</small></span><strong>→</strong></a>
+      <a href="#shop" data-category-link="part"><span class="category-icon part-icon">⌘</span><span><b>Build your setup</b><small>Browse PC parts</small></span><strong>→</strong></a>
+      <a href="#shop" data-category-link="accessory"><span class="category-icon accessory-icon">◉</span><span><b>Get the gear</b><small>Shop accessories</small></span><strong>→</strong></a>
+    </div>
+  </section>
+  </section>
+
+  <section id="shop-page" class="shop-page" hidden>
+  <section class="category-strip" aria-label="Shop by category">
+    <button class="category-card active" type="button" data-category=""><span class="category-icon all-icon">◎</span><span><b>All gear</b><small>Explore everything</small></span></button>
+    <button class="category-card" type="button" data-category="game"><span class="category-icon game-icon">▶</span><span><b>Games</b><small>PC & console</small></span></button>
+    <button class="category-card" type="button" data-category="part"><span class="category-icon part-icon">⌘</span><span><b>PC parts</b><small>Build & upgrade</small></span></button>
+    <button class="category-card" type="button" data-category="accessory"><span class="category-icon accessory-icon">◉</span><span><b>Accessories</b><small>Complete the setup</small></span></button>
+  </section>
+
+  <section class="catalog" id="shop">
+    <div class="catalog-heading">
+      <div><p class="section-kicker">PICK YOUR NEXT FAVORITE</p><h2>Shop the collection</h2></div>
+      <div class="filters" aria-label="Filters">
+        <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><input type="search" data-filter="q" placeholder="Search gear" aria-label="Search"></label>
+        <select data-filter="category" aria-label="Category"><option value="">All categories</option><option value="game">Games</option><option value="part">PC parts</option><option value="accessory">Accessories</option></select>
+        <select data-filter="platform" aria-label="Platform"><option value="">All platforms</option><option>PC</option><option>PS5</option><option>Xbox</option><option>Switch</option></select>
+        <select data-filter="sort" aria-label="Sort"><option value="name">Name</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select>
+      </div>
+    </div>
+    <section id="grid" class="grid" aria-live="polite"></section>
+  </section>
+  </section>
+  <section id="product-page" class="product-page" hidden aria-live="polite"></section>
+  <section id="profile-page" class="profile-page" hidden aria-live="polite"></section>
+</main>
+
+<aside id="cart" aria-label="Cart">
+  <div class="cart-header"><h2>Your cart</h2><button class="cart-close" id="cart-close" type="button" aria-label="Close cart">×</button></div>
+  <ul id="cart-lines"></ul>
+  <div class="cart-footer"><p class="total"><span>Total</span><b id="cart-total"></b></p><button id="checkout-btn" type="button">Check out <span>→</span></button></div>
+</aside>
+<div id="cart-backdrop"></div>
+
+<dialog id="login-dlg" class="account-dialog"><button class="x" data-close aria-label="Close">×</button>
+  <form id="login-form" novalidate><p class="section-kicker">WELCOME BACK</p><h2>Sign in</h2>
+    <label>Email <input name="email" type="email" autocomplete="email"></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password"></label>
+    <p class="err general"></p><button>Log in</button></form>
+  <p class="account-switch">New to GameZone? <button type="button" class="text-button" id="open-register">Create an account</button></p>
+</dialog>
+<dialog id="register-dlg" class="account-dialog"><button class="x" data-close aria-label="Close">×</button>
+  <form id="register-form" novalidate><p class="section-kicker">JOIN THE GAME</p><h2>Create your account</h2>
+    <label>Name <input name="name" autocomplete="name"></label><p class="err" data-err="name"></p>
+    <label>Email <input name="email" type="email" autocomplete="email"></label><p class="err" data-err="email"></p>
+    <label>Password <input name="password" type="password" autocomplete="new-password"></label><p class="err" data-err="password"></p>
+    <p class="err general"></p><button>Sign up</button></form>
+  <p class="account-switch">Already have an account? <button type="button" class="text-button" id="open-login">Sign in</button></p>
+</dialog>
+<dialog id="checkout-dlg"><button class="x" data-close aria-label="Close">×</button>
+  <form id="checkout-form" novalidate><h2>Delivery details</h2>
+    <label>Address <input name="address" autocomplete="street-address"></label><p class="err" data-err="address"></p>
+    <label>Mobile number <input name="phone" type="tel" autocomplete="tel"></label><p class="err" data-err="phone"></p>
+    <p class="err general"></p><button>Place order (cash on delivery)</button></form>
+</dialog>
+<script type="module" src="js/controller.js"></script>
+</body>
+</html>
