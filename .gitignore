@@ -1,0 +1,4 @@
+node_modules/
+gamezone.db
+gamezone.db-shm
+gamezone.db-wal
